@@ -1,0 +1,7 @@
+py manage.py runserver
+
+para rodar dnv...
+
+cd "C:\Users\arian\OneDrive\Área de Trabalho\Ejem\projeto_django"
+.\.venv\Scripts\Activate.ps1
+py manage.py runserver

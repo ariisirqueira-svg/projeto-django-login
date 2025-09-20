@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Meu Site{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+  <style>main{max-width:720px;margin:auto;padding:2rem}</style>
+</head>
+<body>
+  <main>
+    <nav style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem">
+      <a href="{% url 'home' %}">Home</a>
+      {% if user.is_authenticated %}
+        <span>Olá, {{ user.username }}!</span>
+        <a href="{% url 'logout' %}">Sair</a>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Cadastrar</a>
+      {% endif %}
+    </nav>
+
+    {% for message in messages %}
+      <article role="alert">{{ message }}</article>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
